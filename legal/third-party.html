@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三方声明 · 盘析 Panxi · K线研究工作台</title>
+<meta name="description" content="Third-Party Notices · 盘析 Panxi · K线研究工作台">
+<meta name="theme-color" content="#080b11">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">盘</span>盘析<small>PANXI</small></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../index.html#features">功能</a>
+      <a href="../index.html#reversal">反转点</a>
+      <a href="../index.html#download">下载</a>
+      <a href="../index.html#pricing">授权</a>
+      <a href="../changelog.html">更新日志</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="lang-link" href="../en.html" hreflang="en" lang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="doc">
+<p class="muted" style="font-size:12.5px;margin-bottom:18px">Third-Party Notices · 盘析 Panxi · K线研究工作台 · 版本 1.0.3</p>
+<h1>Third-Party Notices</h1>
+<p>Panxi · K-line Workbench (<code>panxi-kline</code>) — version 1.0.3</p>
+<p>This product bundles or depends on the following third-party components. The Licensor distributes this file to satisfy attribution obligations.</p>
+<hr>
+<h2>Bundled components</h2>
+<h3>TradingView Lightweight Charts</h3>
+<ul><li><strong>Version:</strong> 5.x</li><li><strong>License:</strong> Apache License 2.0</li><li><strong>Project:</strong> <a href="https://github.com/tradingview/lightweight-charts" rel="noopener">https://github.com/tradingview/lightweight-charts</a></li><li><strong>Copyright:</strong> TradingView, Inc.</li><li><strong>License text:</strong> <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener">https://www.apache.org/licenses/LICENSE-2.0</a></li></ul>
+<pre><code>                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.</code></pre>
+<h3>Node.js runtime</h3>
+<ul><li><strong>Component:</strong> <code>node.exe</code>, distributed in the <code>runtime/</code> folder</li><li><strong>License:</strong> MIT (and bundled third-party licenses)</li><li><strong>Project:</strong> <a href="https://nodejs.org" rel="noopener">https://nodejs.org</a></li><li><strong>Copyright:</strong> Node.js contributors</li></ul>
+<p>The Node.js distribution includes additional third-party components under their own permissive licenses. Full notices are available within the Node.js distribution itself.</p>
+<h3>qrcode (build-time dependency only)</h3>
+<ul><li><strong>License:</strong> MIT</li><li><strong>Project:</strong> <a href="https://github.com/soldair/node-qrcode" rel="noopener">https://github.com/soldair/node-qrcode</a></li><li><strong>Copyright:</strong> (c) 2017 Kevin Wijenberg</li></ul>
+<p>Not shipped in the runtime package; listed for completeness.</p>
+<hr>
+<h2>Market data providers (network services, not redistributed)</h2>
+<p>The Software does <strong>not</strong> bundle, resell, or broker market data. It contacts the following services only where you direct it to, and each is governed by its own terms and privacy policy.</p>
+<table><thead><tr><th>Provider</th><th>Used for</th><th>Terms</th></tr></thead><tbody><tr><td>Binance public data mirror</td><td>Crypto OHLC</td><td><a href="https://www.binance.com/en/terms" rel="noopener">https://www.binance.com/en/terms</a></td></tr><tr><td>Twelve Data</td><td>User-supplied API key, all markets</td><td><a href="https://twelvedata.com/docs" rel="noopener">https://twelvedata.com/docs</a></td></tr><tr><td>Alpha Vantage</td><td>User-supplied API key, FX / US equities / crypto</td><td><a href="https://www.alphavantage.co/documentation/" rel="noopener">https://www.alphavantage.co/documentation/</a></td></tr><tr><td>Sina Finance</td><td>FX &amp; futures quote feeds (trial tier)</td><td><a href="https://finance.sina.com.cn" rel="noopener">https://finance.sina.com.cn</a></td></tr><tr><td>Tencent Finance</td><td>CN / HK / US equity quote feeds (trial tier)</td><td><a href="https://gu.qq.com" rel="noopener">https://gu.qq.com</a></td></tr><tr><td>Eastmoney</td><td>Crude oil daily quotes (trial tier)</td><td><a href="https://www.eastmoney.com" rel="noopener">https://www.eastmoney.com</a></td></tr><tr><td>xaus.com</td><td>Gold chart data (trial tier)</td><td><a href="https://xaus.com" rel="noopener">https://xaus.com</a></td></tr></tbody></table>
+<p>Access to any of these requires a network connection and acceptance of that provider's terms. Availability is not guaranteed.</p>
+<hr>
+<h2>Notification and webhook services (optional, user-configured)</h2>
+<p>If you configure a price-alert destination, the Software sends alert payloads to the endpoint you enter. These services are operated by third parties under their own terms:</p>
+<ul><li>Server酱 (Turbo) — <a href="https://sct.ftqq.com" rel="noopener">https://sct.ftqq.com</a></li><li>PushPlus — <a href="https://www.pushplus.plus" rel="noopener">https://www.pushplus.plus</a></li><li>Feishu / Lark Open Platform — <a href="https://open.feishu.cn" rel="noopener">https://open.feishu.cn</a></li><li>WeCom / WeChat Work — <a href="https://developer.work.weixin.qq.com" rel="noopener">https://developer.work.weixin.qq.com</a></li></ul>
+<hr>
+<h2>MetaTrader 5 bridge (optional)</h2>
+<p>The optional <code>mt5-oil-bridge.mq5</code> expert advisor is provided as source. It runs inside your own MetaTrader 5 terminal and writes local files only. MetaTrader 5 is a product of MetaQuotes Ltd. under its own license; this project is not affiliated with or endorsed by MetaQuotes Ltd.</p>
+<hr>
+<h2>Fonts</h2>
+<p>No proprietary fonts are bundled. The interface uses system font stacks. Any glyphs rendered come from fonts already installed on your operating system, under their respective licenses.</p>
+<hr>
+<h2>Cryptography</h2>
+<p>License signing uses RSA-2048 with RSASSA-PKCS1-v1_5 and SHA-256, implemented via the platform's built-in cryptography facilities (WebCrypto in the browser, Node.js <code>crypto</code> in the local service). No third-party cryptographic library is bundled.</p>
+<hr>
+<h2>Data sources in this repository</h2>
+<p>Historical market data files under <code>dist/assets/</code> and other sample datasets are provided for demonstration and testing only. Their redistribution rights, where applicable, remain with their original owners. The Licensor makes no representation that such datasets are cleared for commercial redistribution, and the commercial release does not depend on them.</p>
+<p style="margin-top:34px"><a href="../index.html">← 返回首页</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-note" style="margin-top:0;padding-top:0;border-top:0">
+      <span>© 2026 盘析 Panxi · K线研究工作台</span>
+      <span>本软件仅用于行情图表展示与历史数据研究，不构成投资建议。</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
