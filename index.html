@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>盘析 Panxi · K线研究工作台 — 本地运行的行情研究与验证工具</title>
+<meta name="description" content="盘析 Panxi 是一款本地运行的 Windows 桌面行情研究与验证工具：多周期共振、ATR 波段反转点、严格因果 K 线回放、仓位与风控、样本外检验、纸面模拟对照。离线授权，不注册账号，不连接券商。">
+<meta name="keywords" content="盘析,Panxi,K线研究工作台,多周期共振,ATR反转点,波段反转,回测,样本外验证,纸面模拟,离线授权,Windows桌面">
+<meta name="theme-color" content="#080b11">
+<meta property="og:title" content="盘析 Panxi · K线研究工作台">
+<meta property="og:description" content="先把每一笔交易研究清楚，再决定要不要冒险。本地运行的行情研究与验证工具，离线授权。">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="brand-mark">盘</span>盘析<small>PANXI</small></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features">功能</a>
+      <a href="#reversal">反转点</a>
+      <a href="#paper">纸面对照</a>
+      <a href="#download">下载</a>
+      <a href="#pricing">授权</a>
+      <a href="changelog.html">更新日志</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="lang-link" href="en.html" hreflang="en" lang="en">EN</a>
+      <a class="btn btn-primary btn-sm" href="#download">下载 1.0.3</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow"><i></i>本地优先 · 离线授权 · Windows 桌面</div>
+          <h1>先把每一笔交易研究清楚，<br>再决定要不要<span class="gold">冒险</span>。</h1>
+          <p class="hero-lead">盘析是一款在你自己电脑上运行的多周期行情研究与验证工具。它把信号强度、仓位大小、样本外表现、成本与滑点，以及一组持续运行的纸面对照放进同一块屏幕——用数据说话，而不是用感觉。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">查看下载与校验值</a>
+            <a class="btn" href="#license">如何激活授权</a>
+          </div>
+          <div class="hero-chips">
+            <span>无账号系统</span>
+            <span>无遥测上报</span>
+            <span>不连接券商</span>
+            <span>离线验签授权</span>
+          </div>
+        </div>
+
+        <div class="term" aria-label="软件界面示意图">
+          <div class="term-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">BTC/USDT <b>· 1H</b></span>
+            <span class="term-tags">
+              <span class="tag tag-gold">ATR 波段反转 · 2.0×ATR</span>
+              <span class="tag">EMA20</span>
+            </span>
+          </div>
+          <div class="term-canvas"><canvas id="heroChart" role="img" aria-label="K线、EMA20、波段反转标记与临界收盘价触发线的示意图"></canvas></div>
+          <div class="term-foot">
+            <span><b>规则</b> 收盘自波段极值回撤 2.0×ATR 确认</span>
+            <span><b>示意</b> 由脚本生成的演示数据，非真实行情</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>2.0<em>×ATR</em></b><span>默认反转确认阈值，未为提速而放宽</span></div>
+        <div class="stat"><b>5.6<em>根</em></b><span>1h 样本平均确认滞后（中位 4 根）</span></div>
+        <div class="stat"><b>多臂<em>并跑</em></b><span>纸面对照：基线 + 单变量 A/B</span></div>
+        <div class="stat"><b>100<em>%</em></b><span>本地计算与本地存储</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Core Capabilities</div>
+        <h2>一个交易研究工作台，而不是又一张看图纸</h2>
+        <p>大多数图表工具只画线。盘析会继续追问：信号有多强？仓位该多大？它在没见过的数据上还成立吗？成本和滑点又拿走了多少？</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V9M10 19V5M16 19v-7M20 19V3"/></svg></div>
+          <h3>多周期共振</h3>
+          <p>当前周期加两个更高周期，用 MACD 柱、价格相对 EMA20、RSI 相对 50 三票投票，给出「同向 / 背离 / 逆势」的直白判定，以及 ADX / ER 力度与仓位因子。</p>
+          <span class="feat-tag">先问大周期同不同意</span>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17l5-6 4 3 4-7 5 4"/><circle cx="8" cy="11" r="1.4"/><circle cx="16" cy="7" r="1.4"/></svg></div>
+          <h3>ATR 波段反转点</h3>
+          <p>以波段极值为锚，收盘回撤达到 2.0×ATR 才确认反转；同时给出前方临界收盘价，盘中触达立即提醒「待收盘确认」，绝不提前改写历史。</p>
+          <span class="feat-tag">规则固定 · 可独立验证</span>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4l14 8-14 8V4z"/><path d="M5 12h9"/></svg></div>
+          <h3>严格因果 K 线回放</h3>
+          <p>逐根前进：信号在本根收盘确认，入场在次根开盘成交；同一根 K 线同时碰到止损与止盈时，止损优先。回放结果经得起逐笔核对。</p>
+          <span class="feat-tag">不偷看未来一根 K 线</span>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>仓位与风险护栏</h3>
+          <p>分数凯利 + Wilson 下界、波动目标、相关性预算、策略预算；日内风控锁定按钮、宏观事件静默窗口，把每一道限制都写在明面上。</p>
+          <span class="feat-tag">每个系数都能解释</span>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div>
+          <h3>样本外检验</h3>
+          <p>Purge + Embargo 滚动前推：每折只在过去数据上选规则，再拿到从未见过的区间打分；附 Deflated Sharpe 与样本内外期望差，拒绝自欺。</p>
+          <span class="feat-tag">只相信未见过的数据</span>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/></svg></div>
+          <h3>纸面模拟对照</h3>
+          <p>基线臂与因子、跨品种变体并行运行，一次只改一个变量；「独立决策次数」与「成交笔数」分开统计，避免把加仓当成更多证据。</p>
+          <span class="feat-tag">让证据跑在你前面</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 反转点 -->
+  <section class="block" id="reversal">
+    <div class="wrap">
+      <div class="split">
+        <div class="prose">
+          <div class="sec-kicker">Reversal Engine</div>
+          <h2 style="font-size:clamp(25px,3vw,34px);margin-bottom:16px">反转点：快和准之间，我们选了准，再把等待压到最短</h2>
+          <p>反转点不是预测，而是<strong>确认</strong>：价格自波段极值回撤达到 <strong>2.0×ATR</strong> 才确认一次反转。研究覆盖 6 个品种、约 3.4 年 1h 历史数据，对比了 40 种加速方案——结论很直接：<strong>只要提前确认，极值命中与存活率就会系统性下降</strong>。所以默认阈值保持 2.0×ATR 不动。</p>
+          <p>能压缩的是「等待」而不是「准确度」。我们把提速放在三条链路上：</p>
+          <ul class="check-list">
+            <li><b>盘中临触发提醒</b>：实时价触及临界收盘价立即提示「已触达，待收盘确认」，不用等下一根收线。</li>
+            <li><b>收线即刷新</b>：每根 K 线收线后几秒自动绕过缓存拉取最新数据，上游晚收线会自动重试。</li>
+            <li><b>自选监控收线补扫</b>：30 分 / 1 时 / 4 时收线后立刻补扫一次，弹窗与推送不再多等一分钟。</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><b>确认规则（默认口径）</b><span>ATR 波段反转</span></div>
+          <div class="panel-body">
+            <div class="rule-card">
+              <div class="rule-cell"><b>2.0×ATR</b><span>收盘回撤确认阈值</span></div>
+              <div class="rule-cell"><b>5.6 根</b><span>1h 平均确认滞后（中位 4）</span></div>
+              <div class="rule-cell"><b>91.4%</b><span>确认点落在极值 ±5 根内</span></div>
+              <div class="rule-cell"><b>81.3%</b><span>极值最终未被突破的存活率</span></div>
+            </div>
+            <div class="steps">
+              <div class="step-row"><i>1</i><span><b>识别波段极值</b>：按 ATR 波段规则标记已成立的高/低点。</span></div>
+              <div class="step-row"><i>2</i><span><b>等待收盘确认</b>：收盘价自极值回撤 ≥ 2.0×ATR，才记录一次反转。</span></div>
+              <div class="step-row"><i>3</i><span><b>给出临界价</b>：未触发前显示触发方向与价格，盘中只提醒不改历史。</span></div>
+            </div>
+          </div>
+          <div class="note-line">统计口径：6 个品种 1h 历史数据（约 3.4 年），样本内/样本外按时间切分；历史统计不代表未来表现。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 纸面对照 -->
+  <section class="block" id="paper">
+    <div class="wrap">
+      <div class="paper-grid">
+        <div class="prose">
+          <div class="sec-kicker">Paper Arms</div>
+          <h2 style="font-size:clamp(25px,3vw,34px);margin-bottom:16px">纸面模拟：让不同改法并排跑，而不是拍脑袋</h2>
+          <p>研究结论只作为候选，不直接替换正在运行的策略。每个候选都以<strong>对照臂</strong>的形式加入纸面模拟，与基线同跑、同一口径统计：胜率、盈亏比、盈亏因子、每笔期望、最大回撤与出场原因分解，并用 bootstrap 置信区间判断差异是否显著。</p>
+          <p>例如「跟踪止盈 2×ATR 还是 3×ATR」：除了倍数之外，信号、周期、成本、过滤完全一致。只有单变量对照，跑出来的差异才能归因。</p>
+          <p class="dim" style="font-size:12.5px">纸面记录均为历史统计与假设性结果，不构成投资建议，也不承诺任何收益。</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><b>对照臂示例（单变量 A/B）</b><span>纸面模拟 · 持续运行</span></div>
+          <div class="panel-body">
+            <div class="arm-list">
+              <div class="arm-row"><b>伦敦金 1h · 方向共振</b><span class="pill">基线</span><span class="pill on">2×ATR</span></div>
+              <div class="arm-row"><b>伦敦金 1h · 共振宽跟踪</b><span class="pill">候选</span><span class="pill cand">3×ATR</span></div>
+              <div class="arm-row"><b>以太坊 1h · 方向共振</b><span class="pill">基线</span><span class="pill on">2×ATR</span></div>
+              <div class="arm-row"><b>以太坊 1h · 共振宽跟踪</b><span class="pill">候选</span><span class="pill cand">3×ATR</span></div>
+              <div class="arm-row"><b>伦敦金 4h · 方向共振</b><span class="pill">基线</span><span class="pill on">2×ATR</span></div>
+              <div class="arm-row"><b>伦敦金 4h · 共振宽跟踪</b><span class="pill">候选</span><span class="pill cand">3×ATR</span></div>
+            </div>
+          </div>
+          <div class="note-line">除跟踪止盈倍数外，每对对照臂的信号、周期、成本与过滤条件完全一致。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section class="block" id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Download</div>
+        <h2>下载 1.0.3</h2>
+        <p>当前版本面向 Windows 10 / 11（64 位）。安装包体积较大，本站不直接托管二进制文件，请通过下列渠道获取，并用页面里的 SHA-256 核对完整性。</p>
+      </div>
+
+      <div class="dl-grid">
+        <div class="card">
+          <h3>获取安装包</h3>
+          <p class="sub">安装器适合首次安装；便携包解压后双击 <code>start.cmd</code> 即可运行。</p>
+          <div class="dl-btns">
+            <a class="btn btn-primary" href="https://1442773013qqcom.itch.io/panxi-kline-workbench" target="_blank" rel="noopener">itch.io 获取（海外）</a>
+            <a class="btn" href="https://ifdian.net/a/panxi-kline" target="_blank" rel="noopener">爱发电购买（国内）</a>
+            <a class="btn btn-ghost" href="https://www.creem.io/product/prod_4u4n7QUcADTRChgv9BLUYb" target="_blank" rel="noopener">Creem（USD）</a>
+          </div>
+          <ol class="steps-list">
+            <li><b>获取压缩包或安装器</b>：付款后由渠道发送下载链接与授权码；已购买但未收到，请邮件联系。</li>
+            <li><b>运行安装器</b>：若 Windows 弹出「已保护你的电脑」，点「更多信息 → 仍要运行」（安装包暂未做代码签名）。</li>
+            <li><b>核对校验值</b>：用下方 SHA-256 核对文件是否完整、未被改动。</li>
+            <li><b>打开软件</b>：点击右上角「🔐 授权」，粘贴 <code>PXK1-…</code> 授权码完成激活。</li>
+          </ol>
+          <div class="callout">
+            <span>ℹ️</span>
+            <div><b>关于 SmartScreen：</b>安装包尚未购买代码签名证书，首次运行出现提示属正常现象；自签名证书并无帮助，请以 SHA-256 校验和官方渠道为准。</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>版本与校验值</h3>
+          <p class="sub">版本 1.0.3 · 2026-12-25 发布 · 许可门控开启</p>
+          <div class="file">
+            <b>Panxi-Setup-1.0.3.exe</b>
+            <span class="sz">39.5 MB</span>
+            <small>SHA-256: 1bdfc1b1a9c8ff4ddb8fabbf2b05933fba46917bfff27e0014130a7a114d2c5b</small>
+            <span style="grid-column:1/-1"><button class="btn btn-sm btn-ghost" type="button" data-copy="1bdfc1b1a9c8ff4ddb8fabbf2b05933fba46917bfff27e0014130a7a114d2c5b" data-copied="已复制">复制 SHA-256</button></span>
+          </div>
+          <div class="file">
+            <b>panxi-kline-1.0.3.zip</b>
+            <span class="sz">32.5 MB</span>
+            <small>SHA-256: 5746caa93c239c51ced884b450cb00d808e95fa2b9cd6183cdf1b5b6ed598193</small>
+            <span style="grid-column:1/-1"><button class="btn btn-sm btn-ghost" type="button" data-copy="5746caa93c239c51ced884b450cb00d808e95fa2b9cd6183cdf1b5b6ed598193" data-copied="已复制">复制 SHA-256</button></span>
+          </div>
+          <div class="file" style="border-top:1px solid var(--line);padding-top:14px">
+            <b>系统要求</b>
+            <span style="grid-column:1/-1" class="muted" style="font-size:13px">Windows 10 / 11（64 位）；本地服务仅监听 127.0.0.1；行情数据需要网络。</span>
+          </div>
+          <div class="file" style="border-top:1px solid var(--line);padding-top:14px">
+            <b>随包文档</b>
+            <span style="grid-column:1/-1"><a class="gold" href="legal/eula.html">EULA</a> · <a class="gold" href="legal/privacy.html">隐私政策</a> · <a class="gold" href="legal/refund.html">退款政策</a> · <a class="gold" href="legal/third-party.html">第三方声明</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 授权与定价 -->
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">License & Pricing</div>
+        <h2>按天授权的离线授权码</h2>
+        <p>不是订阅，不会自动续费。付款后自动发放一串 <code>PXK1-…</code> 密钥，粘贴一次即可离线激活；有效期自签发时起算，到期后再购买新的一档即可。</p>
+      </div>
+
+      <div class="switch" role="group" aria-label="选择结算渠道">
+        <button type="button" data-channel="cny" class="on" aria-pressed="true">人民币 · 爱发电</button>
+        <button type="button" data-channel="usd" aria-pressed="false">USD · Creem</button>
+      </div>
+
+      <div class="price-grid">
+        <div class="price" data-cny="¥98" data-usd="$18"
+             data-cny-href="https://ifdian.net/a/panxi-kline" data-cny-label="在爱发电购买"
+             data-usd-href="https://www.creem.io/product/prod_228MOxEA67EOU5xqN4euvC" data-usd-label="Buy on Creem">
+          <h3>7 天授权</h3>
+          <div class="amount"><span class="amount-val">¥98</span></div>
+          <div class="dur">授权有效期 7 天 · 适合短期验证</div>
+          <ul>
+            <li>完整研究工作台功能</li>
+            <li>反转位与实时反转提示</li>
+            <li>离线验签，不绑定设备</li>
+            <li>一次性购买，不自动续费</li>
+          </ul>
+          <a class="btn" href="https://ifdian.net/a/panxi-kline" target="_blank" rel="noopener">在爱发电购买</a>
+        </div>
+
+        <div class="price featured" data-cny="¥298" data-usd="$58"
+             data-cny-href="https://ifdian.net/a/panxi-kline" data-cny-label="在爱发电购买"
+             data-usd-href="https://www.creem.io/product/prod_4u4n7QUcADTRChgv9BLUYb" data-usd-label="Buy on Creem">
+          <span class="badge">多数选择</span>
+          <h3>30 天授权</h3>
+          <div class="amount"><span class="amount-val">¥298</span></div>
+          <div class="dur">授权有效期 30 天 · 完整功能</div>
+          <ul>
+            <li>完整研究工作台功能</li>
+            <li>反转位与实时反转提示</li>
+            <li>离线验签，不绑定设备</li>
+            <li>一次性购买，不自动续费</li>
+          </ul>
+          <a class="btn btn-primary" href="https://ifdian.net/a/panxi-kline" target="_blank" rel="noopener">在爱发电购买</a>
+        </div>
+
+        <div class="price" data-cny="¥1998" data-usd="$388"
+             data-cny-href="https://ifdian.net/a/panxi-kline" data-cny-label="在爱发电购买"
+             data-usd-href="https://www.creem.io/product/prod_79z5JVXT6y7mXkcTXWC3Ku" data-usd-label="Buy on Creem">
+          <h3>365 天授权</h3>
+          <div class="amount"><span class="amount-val">¥1998</span></div>
+          <div class="dur">授权有效期 365 天 · 全年使用</div>
+          <ul>
+            <li>完整研究工作台功能</li>
+            <li>反转位与实时反转提示</li>
+            <li>离线验签，不绑定设备</li>
+            <li>一次性购买，不自动续费</li>
+          </ul>
+          <a class="btn" href="https://ifdian.net/a/panxi-kline" target="_blank" rel="noopener">在爱发电购买</a>
+        </div>
+      </div>
+
+      <p class="price-note" id="priceNote">人民币价格，付款后由爱发电自动发送 PXK1 离线授权码；一次性购买，不自动续费。</p>
+    </div>
+  </section>
+
+  <!-- 激活说明 -->
+  <section class="block" id="license">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Activation</div>
+        <h2>激活只用三步</h2>
+      </div>
+      <div class="grid-3">
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></div>
+          <h3>复制授权码</h3>
+          <p>付款后，渠道会自动发送一行以 <code>PXK1-</code> 开头的完整授权码到订单消息或邮箱。请整行复制，不要增删空格。</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+          <h3>粘贴并激活</h3>
+          <p>打开软件右上角「🔐 授权」，把授权码粘贴到输入框并点击「激活」。本地验签通过后立即生效，无需联网。</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg></div>
+          <h3>开始使用</h3>
+          <p>面板会显示剩余天数与可用功能。授权码不绑定设备，可在同一用户名下使用；到期后购买新的一档重新激活即可。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap" style="max-width:860px">
+      <div class="sec-head">
+        <div class="sec-kicker">FAQ</div>
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>授权是订阅吗？会自动续费吗？</summary>
+          <div class="ans">不是。授权按天数一次性购买，不自动续费、不扣款。有效期自授权码签发时起算，到期后再购买新的一档重新激活即可。</div>
+        </details>
+        <details class="faq-item">
+          <summary>授权码绑定电脑吗？之前买的码还能用吗？</summary>
+          <div class="ans">购买的 <code>PXK1-…</code> 商店授权码<b>不绑定设备</b>，换机或重装后重新粘贴即可；验签使用内置公钥离线完成，只要授权未过期就能用。此前售出的授权码继续有效。</div>
+        </details>
+        <details class="faq-item">
+          <summary>断网可以用吗？</summary>
+          <div class="ans">授权激活与校验完全离线；本地数据和回测也不依赖网络。但行情数据需要网络：默认公开试用源开箱即用（不保证稳定），正式使用建议在「🔑 数据源」填入自有的 Twelve Data / Alpha Vantage API key，浏览器会直连数据商，本地服务不代理、不记录你的 key。</div>
+        </details>
+        <details class="faq-item">
+          <summary>软件会连接券商或自动下单吗？</summary>
+          <div class="ans">不会。盘析是研究与学习工具：没有账号系统、不上传数据、不连接任何券商或交易账户，也不代你执行交易。所有买卖决定与后果都由你自己承担。</div>
+        </details>
+        <details class="faq-item">
+          <summary>反转位和提示免费吗？</summary>
+          <div class="ans">核心图表、指标与回测可直接使用；反转位与实时反转提示在安装后可免费体验 <b>2 天</b>，之后需带 <code>reversal</code> 权限的会员授权解锁；完整研究工作台（出场实验、仓位、样本外验证、策略预算等）需要有效授权。</div>
+        </details>
+        <details class="faq-item">
+          <summary>为什么 Windows 提示「已保护你的电脑」？</summary>
+          <div class="ans">安装包暂未做代码签名，SmartScreen 会拦截首次运行。点「更多信息 → 仍要运行」即可安装；请同时核对本页的 SHA-256 校验值，并从官方渠道获取安装包。</div>
+        </details>
+        <details class="faq-item">
+          <summary>数据从哪里来？</summary>
+          <div class="ans">加密货币来自公开行情接口，黄金、外汇、原油与股票等来自公开试用源；也支持自带 API key 直连，以及可选的本地 MetaTrader 5 桥接（原油）。不同数据源的可用性与延迟由数据商决定。</div>
+        </details>
+        <details class="faq-item">
+          <summary>买了遇到问题、或者想退款怎么办？</summary>
+          <div class="ans">请发邮件到 <a href="mailto:1442773013@qq.com">1442773013@qq.com</a>，附订单号或收据与问题描述。退款规则见各销售平台政策与本站 <a href="legal/refund.html">退款政策</a>。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><span class="brand-mark">盘</span>盘析<small>PANXI</small></a>
+        <p>本地运行的行情图表与技术指标研究工具。所有计算在你的电脑本地完成，不上传数据，不连接券商。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <a href="#features">功能总览</a>
+        <a href="#reversal">反转点口径</a>
+        <a href="#paper">纸面对照</a>
+        <a href="changelog.html">更新日志</a>
+      </div>
+      <div>
+        <h4>获取</h4>
+        <a href="https://ifdian.net/a/panxi-kline" target="_blank" rel="noopener">爱发电</a>
+        <a href="https://1442773013qqcom.itch.io/panxi-kline-workbench" target="_blank" rel="noopener">itch.io</a>
+        <a href="https://www.creem.io/stores/panxi" target="_blank" rel="noopener">Creem</a>
+        <a href="mailto:1442773013@qq.com">1442773013@qq.com</a>
+      </div>
+      <div>
+        <h4>条款</h4>
+        <a href="legal/eula.html">终端用户许可协议</a>
+        <a href="legal/privacy.html">隐私政策</a>
+        <a href="legal/refund.html">退款政策</a>
+        <a href="legal/third-party.html">第三方声明</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© <span data-year>2026</span> 盘析 Panxi · K线研究工作台</span>
+      <span>本软件仅用于行情图表展示与历史数据研究，不构成投资建议，不承诺收益，不连接券商或交易账户。</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
