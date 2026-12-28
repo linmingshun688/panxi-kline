@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panxi · K-line Workbench — Local-First Trading Research Terminal</title>
+<meta name="description" content="Panxi K-line Workbench is a local-first Windows research terminal: multi-timeframe confluence, ATR swing reversal levels, strictly causal bar replay, position sizing, out-of-sample validation and paper-trading arms. Offline licensing, no account, no telemetry.">
+<meta name="theme-color" content="#080b11">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="brand-mark">盘</span>Panxi<small>K-LINE</small></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#reversal">Reversal</a>
+      <a href="#paper">Paper arms</a>
+      <a href="#download">Download</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="lang-link" href="index.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a class="btn btn-primary btn-sm" href="#download">Download 1.0.3</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow"><i></i>Local-first · Offline license · Windows desktop</div>
+          <h1>Research harder.<br><span class="gold">Guess less.</span></h1>
+          <p class="hero-lead">A multi-timeframe research workbench that runs entirely on your machine. It keeps score: how strong a signal is, how much to size it, whether it survives out of sample, what it costs in spread and slippage — and proves it on paper-trading arms before you risk a cent.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pricing">Get a license</a>
+            <a class="btn" href="#download">Download &amp; checksums</a>
+          </div>
+          <div class="hero-chips">
+            <span>No account</span>
+            <span>No telemetry</span>
+            <span>No broker connection</span>
+            <span>Offline verification</span>
+          </div>
+        </div>
+        <div class="term" aria-label="Illustrative interface preview">
+          <div class="term-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="term-title">BTC/USDT <b>· 1H</b></span>
+            <span class="term-tags">
+              <span class="tag tag-gold">ATR swing reversal · 2.0×ATR</span>
+              <span class="tag">EMA20</span>
+            </span>
+          </div>
+          <div class="term-canvas"><canvas id="heroChart" role="img" aria-label="Illustrative chart of candles, EMA20, reversal markers and a critical close trigger line"></canvas></div>
+          <div class="term-foot">
+            <span><b>Rule</b> close retraces 2.0×ATR from swing extreme</span>
+            <span><b>Note</b> scripted demo data, not live market data</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Core capabilities</div>
+        <h2>A research desk, not just another chart window</h2>
+        <p>Most tools draw lines. Panxi asks the follow-up questions: how strong is the signal, how big should the position be, does it still hold on data it has never seen, and how much do costs take away?</p>
+      </div>
+      <div class="grid-3">
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V9M10 19V5M16 19v-7M20 19V3"/></svg></div>
+          <h3>Multi-timeframe confluence</h3>
+          <p>Current period plus two higher timeframes vote on direction (MACD histogram, price vs EMA20, RSI vs 50), with an ADX/ER strength reading and a plain-language verdict: aligned, diverging or counter-trend.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17l5-6 4 3 4-7 5 4"/><circle cx="8" cy="11" r="1.4"/><circle cx="16" cy="7" r="1.4"/></svg></div>
+          <h3>ATR swing reversal levels</h3>
+          <p>A reversal is confirmed only when the close retraces 2.0×ATR from the swing extreme. Forward trigger levels, intraday touch alerts and bar-close refresh speed up notification — never the confirmation rule itself.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4l14 8-14 8V4z"/><path d="M5 12h9"/></svg></div>
+          <h3>Strictly causal bar replay</h3>
+          <p>Signals confirm at the bar's close; entries fill at the next bar's open; if a bar hits both stop and target, the stop wins; stop moves made on a close apply on the next bar. No look-ahead.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Position sizing &amp; risk guard</h3>
+          <p>Fractional Kelly with a Wilson lower bound, volatility target, correlation budget, strategy budget, intraday risk guard and macro quiet windows — every factor shown, nothing hidden in a black box.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div>
+          <h3>Out-of-sample validation</h3>
+          <p>Purge + embargo walk-forward: each fold picks a rule on past data only and is scored on a segment it has never seen, with Deflated Sharpe and the in-sample / out-of-sample expectancy gap.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/></svg></div>
+          <h3>Paper-trading arms</h3>
+          <p>Baseline, factorial and cross-symbol variants run side by side, changing one variable at a time. Independent decisions and filled trades are counted separately, so scaling in never inflates the evidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="reversal">
+    <div class="wrap">
+      <div class="split">
+        <div class="prose">
+          <div class="sec-kicker">Reversal engine</div>
+          <h2 style="font-size:clamp(25px,3vw,34px);margin-bottom:16px">Accuracy first — then shorten the wait</h2>
+          <p>A reversal is not a prediction; it is a <strong>confirmation</strong>. Across 40 acceleration variants tested on 6 symbols and roughly 3.4 years of 1h history, every attempt to confirm earlier reduced extreme-hit rate and survival. So the default threshold stays at <strong>2.0×ATR</strong>.</p>
+          <p>What we shortened is waiting, along three paths: intraday touch alerts when price reaches the critical close, automatic fresh fetch seconds after each bar close, and a watchlist rescan right after 30m / 1h / 4h closes.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><b>Confirmation rule (default)</b><span>ATR swing reversal</span></div>
+          <div class="panel-body">
+            <div class="rule-card">
+              <div class="rule-cell"><b>2.0×ATR</b><span>close retracement to confirm</span></div>
+              <div class="rule-cell"><b>5.6 bars</b><span>average lag on 1h (median 4)</span></div>
+              <div class="rule-cell"><b>91.4%</b><span>confirmed within ±5 bars of extreme</span></div>
+              <div class="rule-cell"><b>81.3%</b><span>extremes never broken (survival)</span></div>
+            </div>
+            <div class="note-line" style="border-top:0;padding:14px 0 0">Historical statistics only; past behavior does not imply future results.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="paper">
+    <div class="wrap">
+      <div class="paper-grid">
+        <div class="prose">
+          <div class="sec-kicker">Paper arms</div>
+          <h2 style="font-size:clamp(25px,3vw,34px);margin-bottom:16px">Let candidates run side by side</h2>
+          <p>Research candidates never replace a live arm directly. Each one joins the paper board as a comparison arm with identical signal, period, cost and filters — for example, a 2×ATR trailing stop against a 3×ATR trailing stop. Metrics include win rate, profit factor, expectancy, drawdown and exit-reason breakdown, with bootstrap confidence intervals.</p>
+          <p class="dim" style="font-size:12.5px">Paper results are hypothetical and for research only. Nothing here is investment advice or a promise of returns.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><b>Single-variable A/B arms (example)</b><span>paper simulation</span></div>
+          <div class="panel-body">
+            <div class="arm-list">
+              <div class="arm-row"><b>London gold 1h · confluence</b><span class="pill">baseline</span><span class="pill on">2×ATR</span></div>
+              <div class="arm-row"><b>London gold 1h · wide trailing</b><span class="pill">candidate</span><span class="pill cand">3×ATR</span></div>
+              <div class="arm-row"><b>Ethereum 1h · confluence</b><span class="pill">baseline</span><span class="pill on">2×ATR</span></div>
+              <div class="arm-row"><b>Ethereum 1h · wide trailing</b><span class="pill">candidate</span><span class="pill cand">3×ATR</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Download</div>
+        <h2>Version 1.0.3 for Windows</h2>
+        <p>Windows 10 / 11 (64-bit). Binaries are large, so this site links to the stores instead of hosting them; always verify the SHA-256 below.</p>
+      </div>
+      <div class="dl-grid">
+        <div class="card">
+          <h3>Get the installer</h3>
+          <p class="sub">Use the installer for a fresh setup, or extract the portable zip and run <code>start.cmd</code>.</p>
+          <div class="dl-btns">
+            <a class="btn btn-primary" href="https://1442773013qqcom.itch.io/panxi-kline-workbench" target="_blank" rel="noopener">Get on itch.io</a>
+            <a class="btn" href="https://www.creem.io/product/prod_4u4n7QUcADTRChgv9BLUYb" target="_blank" rel="noopener">Creem (USD)</a>
+          </div>
+          <ol class="steps-list">
+            <li><b>Download</b> the installer or portable zip from your purchase channel.</li>
+            <li><b>Run the installer.</b> If SmartScreen appears, choose “More info → Run anyway” (the installer is not code-signed yet).</li>
+            <li><b>Verify</b> the file against the SHA-256 values on this page.</li>
+            <li><b>Activate:</b> open “🔐 License” and paste your <code>PXK1-…</code> key.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Checksums</h3>
+          <p class="sub">Version 1.0.3 · released 2026-12-25</p>
+          <div class="file">
+            <b>Panxi-Setup-1.0.3.exe</b>
+            <span class="sz">39.5 MB</span>
+            <small>SHA-256: 1bdfc1b1a9c8ff4ddb8fabbf2b05933fba46917bfff27e0014130a7a114d2c5b</small>
+          </div>
+          <div class="file">
+            <b>panxi-kline-1.0.3.zip</b>
+            <span class="sz">32.5 MB</span>
+            <small>SHA-256: 5746caa93c239c51ced884b450cb00d808e95fa2b9cd6183cdf1b5b6ed598193</small>
+          </div>
+          <div class="file" style="border-top:1px solid var(--line);padding-top:14px">
+            <b>Legal</b>
+            <span style="grid-column:1/-1"><a class="gold" href="legal/eula.html">EULA</a> · <a class="gold" href="legal/privacy.html">Privacy Policy</a> · <a class="gold" href="legal/refund.html">Refund Policy</a> · <a class="gold" href="legal/third-party.html">Third-Party Notices</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">License &amp; pricing</div>
+        <h2>Time-based keys, verified offline</h2>
+        <p>Not a subscription, no auto-renewal. You receive a <code>PXK1-…</code> key right after payment; paste it once. Validity starts at issuance; buy a new tier when it expires. Keys are not bound to a device.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price" data-cny="$18" data-usd="$18"
+             data-cny-href="https://www.creem.io/product/prod_228MOxEA67EOU5xqN4euvC" data-cny-label="Buy on Creem"
+             data-usd-href="https://www.creem.io/product/prod_228MOxEA67EOU5xqN4euvC" data-usd-label="Buy on Creem">
+          <h3>Weekly pass</h3>
+          <div class="amount"><span class="amount-val">$18</span></div>
+          <div class="dur">7 days of full access</div>
+          <ul><li>Full research workbench</li><li>Reversal levels &amp; alerts</li><li>Offline verification</li><li>One-time payment</li></ul>
+          <a class="btn" href="https://www.creem.io/product/prod_228MOxEA67EOU5xqN4euvC" target="_blank" rel="noopener">Buy on Creem</a>
+        </div>
+        <div class="price featured" data-cny="$58" data-usd="$58"
+             data-cny-href="https://www.creem.io/product/prod_4u4n7QUcADTRChgv9BLUYb" data-cny-label="Buy on Creem"
+             data-usd-href="https://www.creem.io/product/prod_4u4n7QUcADTRChgv9BLUYb" data-usd-label="Buy on Creem">
+          <span class="badge">Most popular</span>
+          <h3>Monthly pass</h3>
+          <div class="amount"><span class="amount-val">$58</span></div>
+          <div class="dur">30 days of full access</div>
+          <ul><li>Full research workbench</li><li>Reversal levels &amp; alerts</li><li>Offline verification</li><li>One-time payment</li></ul>
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_4u4n7QUcADTRChgv9BLUYb" target="_blank" rel="noopener">Buy on Creem</a>
+        </div>
+        <div class="price" data-cny="$388" data-usd="$388"
+             data-cny-href="https://www.creem.io/product/prod_79z5JVXT6y7mXkcTXWC3Ku" data-cny-label="Buy on Creem"
+             data-usd-href="https://www.creem.io/product/prod_79z5JVXT6y7mXkcTXWC3Ku" data-usd-label="Buy on Creem">
+          <h3>Yearly pass</h3>
+          <div class="amount"><span class="amount-val">$388</span></div>
+          <div class="dur">365 days of full access</div>
+          <ul><li>Full research workbench</li><li>Reversal levels &amp; alerts</li><li>Offline verification</li><li>One-time payment</li></ul>
+          <a class="btn" href="https://www.creem.io/product/prod_79z5JVXT6y7mXkcTXWC3Ku" target="_blank" rel="noopener">Buy on Creem</a>
+        </div>
+      </div>
+      <p class="price-note">Prices in USD, processed by Creem as merchant of record (taxes handled). Buying from mainland China? See the <a class="gold" href="index.html#pricing">CNY pricing on 爱发电</a>.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap" style="max-width:860px">
+      <div class="sec-head"><div class="sec-kicker">FAQ</div><h2>Common questions</h2></div>
+      <div class="faq">
+        <details class="faq-item"><summary>Is this a subscription?</summary><div class="ans">No. Each purchase is a one-time payment for a fixed number of days. No auto-renewal, no stored payment method.</div></details>
+        <details class="faq-item"><summary>Is the key bound to one computer?</summary><div class="ans">Store-issued <code>PXK1-…</code> keys are not bound to a device. Paste the same key again after reinstalling or moving machines. Verification is fully offline with an embedded public key.</div></details>
+        <details class="faq-item"><summary>Does it work offline?</summary><div class="ans">License checks and local backtests work offline. Market data needs a network: public trial feeds work out of the box (stability not guaranteed), or enter your own Twelve Data / Alpha Vantage key — your browser calls the vendor directly and the local service never proxies or records it.</div></details>
+        <details class="faq-item"><summary>Does it connect to a broker or place trades?</summary><div class="ans">No. It is a research and educational tool: no account system, no telemetry, no broker connection, no order execution. You are responsible for every decision you make.</div></details>
+        <details class="faq-item"><summary>Why does Windows SmartScreen warn me?</summary><div class="ans">The installer is not code-signed yet. Choose “More info → Run anyway”, verify the SHA-256 checksum above, and download only from the official channels.</div></details>
+        <details class="faq-item"><summary>Refunds and support</summary><div class="ans">Email <a href="mailto:1442773013@qq.com">1442773013@qq.com</a> with your order ID. Refunds follow the platform policy and our <a href="legal/refund.html">Refund Policy</a>.</div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><span class="brand-mark">盘</span>Panxi<small>K-LINE</small></a>
+        <p>A local-first market charting and technical research tool. Everything runs on your machine — no account, no telemetry, no broker.</p>
+      </div>
+      <div><h4>Product</h4><a href="#features">Features</a><a href="#reversal">Reversal rule</a><a href="#paper">Paper arms</a><a href="changelog.html">Changelog</a></div>
+      <div><h4>Buy</h4><a href="https://1442773013qqcom.itch.io/panxi-kline-workbench" target="_blank" rel="noopener">itch.io</a><a href="https://www.creem.io/stores/panxi" target="_blank" rel="noopener">Creem</a><a href="https://ifdian.net/a/panxi-kline" target="_blank" rel="noopener">爱发电</a><a href="mailto:1442773013@qq.com">1442773013@qq.com</a></div>
+      <div><h4>Legal</h4><a href="legal/eula.html">EULA</a><a href="legal/privacy.html">Privacy Policy</a><a href="legal/refund.html">Refund Policy</a><a href="legal/third-party.html">Third-Party Notices</a></div>
+    </div>
+    <div class="foot-note">
+      <span>© <span data-year>2026</span> Panxi K-line Workbench</span>
+      <span>For market charting and historical research only. Not investment advice. No guarantee of returns. No broker connection.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
