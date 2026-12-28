@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 · 盘析 Panxi · K线研究工作台</title>
+<meta name="description" content="Privacy Policy · 盘析 Panxi · K线研究工作台">
+<meta name="theme-color" content="#080b11">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><span class="brand-mark">盘</span>盘析<small>PANXI</small></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../index.html#features">功能</a>
+      <a href="../index.html#reversal">反转点</a>
+      <a href="../index.html#download">下载</a>
+      <a href="../index.html#pricing">授权</a>
+      <a href="../changelog.html">更新日志</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="lang-link" href="../en.html" hreflang="en" lang="en">EN</a>
+    </div>
+  </div>
+</header>
+<main class="doc">
+<p class="muted" style="font-size:12.5px;margin-bottom:18px">Privacy Policy · 盘析 Panxi · K线研究工作台 · 版本 1.0.3</p>
+<h1>Privacy Policy</h1>
+<p><strong>Product:</strong> Panxi · K-line Workbench (<code>panxi-kline</code>) <strong>Version:</strong> 1.0.3 <strong>Effective date:</strong> 2026-12-24</p>
+<p>This policy explains what the Software stores on your device, what it transmits, and what it never sends.</p>
+<hr>
+<h2>1. Summary</h2>
+<p>Panxi · K-line Workbench is <strong>local-first</strong>. It runs on your own machine. There is no account system, no user database, no advertising SDK, no analytics SDK, and no third-party telemetry. We do not know who you are unless you choose to contact us.</p>
+<table><thead><tr><th>Category</th><th>What happens</th><th>Where it lives</th></tr></thead><tbody><tr><td>Chart settings, symbols, periods</td><td>Stored locally</td><td>Your browser local storage</td></tr><tr><td>Indicator &amp; strategy parameters</td><td>Stored locally</td><td>Your browser local storage</td></tr><tr><td>Language preference</td><td>Stored locally</td><td>Your browser local storage</td></tr><tr><td>BYO-Key API key</td><td>Stored locally</td><td>Your browser local storage</td></tr><tr><td>License file</td><td>Stored locally</td><td>Your browser local storage</td></tr><tr><td>Paper-trading records, journals, research ledger</td><td>Stored locally</td><td>Your machine's filesystem</td></tr><tr><td>Crash reports, usage analytics</td><td><strong>Not collected</strong></td><td>—</td></tr></tbody></table>
+<h2>2. Data We Collect</h2>
+<p>We collect <strong>no personal data</strong> through the Software.</p>
+<p>Specifically, the Software does <strong>not</strong> transmit to the Licensor: your identity, device identifiers, IP-derived profiles, keystrokes, clipboard contents, browsing history, file listings, screenshots, your API keys, your trading records, or your licence content.</p>
+<h2>3. Data Stored on Your Device</h2>
+<h3>3.1 Browser local storage</h3>
+<p>Used for: selected symbol and period, indicator and strategy parameters, watchlists, price alerts, language preference, BYO-Key configuration including your API key, the imported license file, and UI preferences.</p>
+<p>The API key is stored in your browser's local storage on your machine only. It is never written to the Licensor's servers, never included in logs, never transmitted to us, and never shipped inside any installer.</p>
+<p>You can erase it at any time by clearing site data in your browser, or from within the app via the &quot;🔑 Data source&quot; panel.</p>
+<h3>3.2 Filesystem</h3>
+<p>Paper-trading state, the trade journal, the research ledger, revision history, and any reports you export are written to your local user profile. These are plain local files; they are not uploaded anywhere.</p>
+<h3>3.3 Machine code</h3>
+<p>To bind a license to one machine, the Software derives an anonymous machine code from browser and OS characteristics (user agent, language, platform, CPU concurrency, time zone, screen geometry) combined with a random install identifier generated on first run. The machine code is a one-way SHA-256 digest truncated to 32 hex characters. It does not contain your name, your account, or any direct hardware serial number.</p>
+<p>The machine code is displayed to you in the &quot;🔐 License&quot; panel so you can copy it when requesting a license. <strong>It is transmitted only if you choose to send it to us</strong> as part of a license request.</p>
+<h2>4. Data You Send to Third Parties (by your own action)</h2>
+<p>The Software connects to external services only where you direct it to:</p>
+<ul><li><strong>Market data vendors.</strong> When you enter your own API key (Twelve Data, Alpha Vantage), your browser sends requests directly to that vendor, including your key. The Licensor's software does not proxy, forward, log, or retain these requests, and does not resell the data. Your use of those vendors is governed by their own privacy policies and terms.</li><li><strong>Public free quote feeds.</strong> When the free trial channel is enabled, your browser or the bundled local service contacts public market-data endpoints. No personal data is sent.</li><li><strong>Webhook and notification channels.</strong> If you configure a price-alert webhook (Server酱, PushPlus, Feishu, WeCom), the Software sends alert payloads to the endpoint you entered, including the symbol, price and condition you defined. The endpoint is entirely under your control.</li><li><strong>Local MT5 bridge.</strong> If you run the optional MetaTrader 5 expert advisor bridge, OHLC data is exported from your local terminal to a local file that the bundled service reads. Nothing leaves your machine.</li></ul>
+<p>Each of these third parties has its own privacy policy. Review them before use.</p>
+<h2>5. License Verification</h2>
+<p>License files are verified <strong>entirely offline</strong> using a public key embedded in the Software. Verification performs no network request. The signature, the licence payload, and the machine code are never transmitted. A license that has been tampered with, is bound to another machine, or has expired is rejected locally and the reason is shown to you plainly.</p>
+<h2>6. Children</h2>
+<p>The Software is a professional research tool and is not directed at children.</p>
+<h2>7. Your Rights</h2>
+<p>Because we hold no personal data about you, there is generally nothing for us to export, correct, or delete. If you believe we hold information about you — for example, because you emailed us to request a license — you may contact us to request access, correction, or deletion of that correspondence.</p>
+<h2>8. Security</h2>
+<p>We design the Software to minimise what leaves your machine. The licence signature key is held only by the Licensor and is never distributed. Installer packages are checksummed: every file is recorded with a SHA-256 digest in <code>manifest.json</code>, and <code>verify-package</code> detects any modified or added file.</p>
+<p>No system is perfectly secure. If you discover a vulnerability, please report it rather than exploiting it.</p>
+<h2>9. International Transfers</h2>
+<p>Because we do not collect personal data through the Software, we do not transfer it. Correspondence you send us may be handled in the country where our personnel or mail providers are located.</p>
+<h2>10. Changes</h2>
+<p>Material changes to this policy are noted in the release notes shipped with each version. Continued use after a change constitutes acceptance.</p>
+<h2>11. Contact</h2>
+<p>For privacy questions, contact us through the channel provided at purchase.</p>
+<hr>
+<h1>隐私政策</h1>
+<p><strong>产品：</strong> 盘析 · K线智析工作台（<code>panxi-kline</code>） <strong>版本：</strong> 1.0.3 <strong>生效日期：</strong> 2026-12-24</p>
+<p>本政策说明本软件在你设备上保存什么、会传出什么，以及<strong>永不</strong>传出什么。</p>
+<hr>
+<h2>1. 概要</h2>
+<p>盘析 · K线智析工作台是<strong>本地优先</strong>软件，运行在你自己的机器上。没有账号系统、没有用户数据库、没有广告 SDK、没有统计 SDK、没有任何第三方遥测。除非你主动联系我们，我们不知道你是谁。</p>
+<table><thead><tr><th>类别</th><th>行为</th><th>存放位置</th></tr></thead><tbody><tr><td>图表设置、品种、周期</td><td>本地存储</td><td>浏览器 localStorage</td></tr><tr><td>指标与策略参数</td><td>本地存储</td><td>浏览器 localStorage</td></tr><tr><td>界面语言偏好</td><td>本地存储</td><td>浏览器 localStorage</td></tr><tr><td>BYO-Key 的 API key</td><td>本地存储</td><td>浏览器 localStorage</td></tr><tr><td>授权文件</td><td>本地存储</td><td>浏览器 localStorage</td></tr><tr><td>纸面交易记录、复盘日志、研究台账</td><td>本地存储</td><td>你机器上的文件系统</td></tr><tr><td>崩溃上报、使用统计</td><td><strong>不采集</strong></td><td>—</td></tr></tbody></table>
+<h2>2. 我们采集的数据</h2>
+<p>我们<strong>不通过本软件采集任何个人数据</strong>。</p>
+<p>具体而言，本软件<strong>不会</strong>向许可方传输：你的身份、设备标识、基于 IP 的画像、键盘输入、剪贴板内容、浏览记录、文件清单、截图、你的 API key、你的交易记录、你的授权内容。</p>
+<h2>3. 保存在你设备上的数据</h2>
+<h3>3.1 浏览器本地存储</h3>
+<p>用于：选中的品种与周期、指标与策略参数、自选列表、价格预警、语言偏好、包含你的 API key 的 BYO-Key 配置、导入的授权文件，以及界面偏好。</p>
+<p>API key 仅存储在你本机浏览器的 localStorage 中。它绝不写入许可方服务器、绝不进入日志、绝不传给许可方、也绝不包含在任何安装包内。</p>
+<p>你可以随时通过浏览器清除站点数据来抹除它，也可以在应用内「🔑 数据源」面板中清除。</p>
+<h3>3.2 文件系统</h3>
+<p>纸面交易状态、交易复盘日志、研究台账、修订历史以及你导出的任何报告，都写入你本地的用户目录。这些是本地普通文件，不会被上传到任何地方。</p>
+<h3>3.3 机器码</h3>
+<p>为把授权绑定到一台机器，本软件会基于浏览器与操作系统特征（user agent、语言、平台、CPU 并发数、时区、屏幕几何）并首次运行时生成的随机安装标识，推导出一个匿名机器码。机器码是截断为 32 位十六进制的单向 SHA-256 摘要。它不包含你的姓名、账号，也不含任何直接的硬件序列号。</p>
+<p>机器码会在「🔐 授权」面板中展示，方便你复制并申请授权。<strong>只有在你主动发送给我们时，它才会被传输。</strong></p>
+<h2>4. 你主动触发的第三方数据传输</h2>
+<p>本软件只在你指定的方向上连接外部服务：</p>
+<ul><li><strong>行情数据商</strong>：当你填入自己的 API key（Twelve Data、Alpha Vantage），浏览器直接向该数据商发起请求，请求中包含你的 key。许可方的软件不代理、不转发、不记录这些请求，也不出售数据。你使用这些数据商的行为受其各自的隐私政策与服务条款约束。</li><li><strong>公开免费行情源</strong>：启用免费试用通道时，浏览器或随包的本地服务会访问公开行情端点，不发送任何个人数据。</li><li><strong>Webhook 与通知通道</strong>：如果你配置了价格预警 webhook（Server酱、PushPlus、飞书、企业微信），本软件会向你填写的端点发送预警内容，其中包含你定义的品种、价格与触发条件。该端点完全由你掌控。</li><li><strong>本地 MT5 桥接</strong>：如果你运行可选的 MetaTrader 5 EA 桥接，OHLC 数据会从你的本地终端导出为本地文件，由随包服务读取，不会有任何数据离开你的机器。</li></ul>
+<p>上述第三方各有其隐私政策，使用前请自行查阅。</p>
+<h2>5. 授权校验</h2>
+<p>授权文件使用内嵌于软件的公钥进行<strong>完全离线</strong>校验。校验过程不产生任何网络请求。签名、授权载荷与机器码都不会被传输。被篡改、绑定到其他机器或已过期的授权会在本地被拒绝，并如实向你说明原因。</p>
+<h2>6. 未成年人</h2>
+<p>本软件是面向专业用户的研究工具，不针对未成年人。</p>
+<h2>7. 你的权利</h2>
+<p>由于我们不通过本软件持有任何个人数据，通常不存在需要我们导出、更正或删除的内容。若你认为我们持有你的信息（例如你曾为申请授权而给我们发过邮件），可联系我们请求查阅、更正或删除该往来记录。</p>
+<h2>8. 安全</h2>
+<p>我们设计本软件的原则是尽量减少离开你机器的数据。授权签名私钥仅由许可方持有，绝不分发。安装包逐文件校验：<code>manifest.json</code> 记录每个文件的 SHA-256 摘要，<code>verify-package</code> 可检出任何被修改或新增的文件。</p>
+<p>没有任何系统是绝对安全的。若你发现安全漏洞，请向我们报告而非利用它。</p>
+<h2>9. 跨境传输</h2>
+<p>由于我们不通过本软件采集个人数据，因此不存在此类传输。你发送给我们的往来邮件，可能在我们人员或邮件服务商所在的国家被处理。</p>
+<h2>10. 政策变更</h2>
+<p>本政策的重大变更会在各版本随附的发行说明中标注。变更后继续使用即视为接受。</p>
+<h2>11. 联系我们</h2>
+<p>隐私相关问题请通过购买时提供的渠道与我们联系。</p>
+<p style="margin-top:34px"><a href="../index.html">← 返回首页</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-note" style="margin-top:0;padding-top:0;border-top:0">
+      <span>© 2026 盘析 Panxi · K线研究工作台</span>
+      <span>本软件仅用于行情图表展示与历史数据研究，不构成投资建议。</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
